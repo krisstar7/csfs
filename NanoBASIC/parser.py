@@ -54,6 +54,8 @@ class Parser:
                 return self.parse_gosub(line_id)
             case TokenType.RETURN_T:
                 return self.parse_return(line_id)
+            case TokenType.INPUT:
+                return self.parse_input(line_id)
             
         raise ParserError("Expected to find start of statement", self.current)
 
@@ -172,8 +174,14 @@ class Parser:
 
         raise ParserError("Unexpected token in numeric expression", self.current)
 
+    def parse_input(self, line_id: int) -> InputStatement:
+        input_token = self.consume(TokenType.INPUT)
+        variable = self.consume(TokenType.VARIABLE)
+        
+        value = input()
+        lit = NumberLiteral(line_num=input_token.line_num, col_start=variable.col_end, col_end=variable.col_end+1, number=int(cast(str, value)))
 
-
+        return InputStatement(line_id=line_id, line_num=input_token.line_num, col_start=input_token.col_start, col_end=lit.col_end, name=cast(str, variable.associated_value), expr=lit)
 
 
 

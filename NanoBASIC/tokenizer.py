@@ -10,6 +10,7 @@ class TokenType(Enum):
     IF_T = (r'if', False)
     THEN = (r'then', False)
     LET = (r'let', False)
+    INPUT = (r'input', False)
     GOTO = (r'goto', False)
     GOSUB = (r'gosub', False)
     RETURN_T = (r'return', False)
@@ -27,9 +28,11 @@ class TokenType(Enum):
     OPEN_PAREN = (r'\(', False)
     CLOSE_PAREN = (r'\)', False)
     VARIABLE = (r'[A-Za-z_]+', True)
+    
     NUMBER = (r'-?[0-9]+', True)
     # STRING = (r'".*"', True)
     STRING = (r'"(?:\\.|[^"\\])*"', True)
+    
 
     def __init__(self, pattern: str, has_associated_value: bool):
         self.pattern = pattern
@@ -77,7 +80,7 @@ def tokenize(text_file: TextIO) -> list[Token]:
             if not found:
                 print(f"Syntax error on line {line_num} column {col_start}")
                 break
-
+    
     return tokens
 
 

@@ -75,6 +75,10 @@ class IfStatement(Statement):
     boolean_expr: BooleanExpression
     then_statement: Statement
 
+@dataclass(frozen=True)
+class InputStatement(Statement):
+    name: str
+    expr: NumericExpression
 
 
 

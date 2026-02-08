@@ -38,6 +38,11 @@ class Interpreter:
                 self.variable_table[name] = value
                 self.statement_index += 1
 
+            case InputStatement(name=name, expr=expr):
+                value = self.evaluate_numeric(expr)
+                self.variable_table[name] = value
+                self.statement_index += 1
+
             case GoToStatement(line_expr=line_expr):
                 go_to_line_id = self.evaluate_numeric(line_expr)
                 if(line_index := self.find_line_index(go_to_line_id)) is not None:
